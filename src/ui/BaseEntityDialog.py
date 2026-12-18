@@ -326,7 +326,7 @@ class BaseEntityDialog(QDialog):
         """Get the entered session ID"""
         return self._session_edit.text().strip()
 
-    def exec_(self) -> int:
+    def exec(self) -> int:
         """Execute the dialog and focus the appropriate input"""
         # Focus on the first editable field
         if self._preset_user_id:
@@ -335,7 +335,9 @@ class BaseEntityDialog(QDialog):
         else:
             self._user_edit.setFocus()
             self._user_edit.selectAll()
-        return super().exec_()
+        return super().exec()
+
+    exec_ = exec
 
     # Methods to be implemented by subclasses
     def _setup_specific_ui(self):

@@ -1833,13 +1833,14 @@ class CopickTool(ToolInstance):
             return
 
         from copick_shared_ui.ui.edit_object_types_dialog import EditObjectTypesDialog
+        from Qt.QtWidgets import QDialog
 
         dialog = EditObjectTypesDialog(
             parent=self.tool_window.ui_area,
             existing_objects=self.root.config.pickable_objects,
         )
 
-        if dialog.exec_() == dialog.Accepted:
+        if dialog.exec() == QDialog.DialogCode.Accepted:
             try:
                 # Check if there are any changes
                 if dialog.has_changes():

@@ -232,7 +232,7 @@ class FilamentPanel(QWidget):
         root = edit.run.root
         user = edit.user_id if not edit.read_only else (root.user_id or "ArtiaX")
         dlg = SaveAnnotationDialog(self, "Save filaments", user, edit.session_id, picks=True, spacing=spacing)
-        if dlg.exec_() != QDialog.Accepted:
+        if dlg.exec() != QDialog.DialogCode.Accepted:
             return
         user, session, spacing = dlg.values()
         cmd = f"copick filament save userId {user} sessionId {session}"
@@ -362,7 +362,7 @@ class InstancePanel(QWidget):
         root = edit.run.root
         user = edit.user_id if not edit.read_only else (root.user_id or "ArtiaX")
         dlg = SaveAnnotationDialog(self, "Save instance segmentation", user, edit.session_id)
-        if dlg.exec_() != QDialog.Accepted:
+        if dlg.exec() != QDialog.DialogCode.Accepted:
             return
         user, session, _ = dlg.values()
         self._cmd(f"copick instance save userId {user} sessionId {session}")

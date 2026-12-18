@@ -11,7 +11,6 @@ units, matching what the ChimeraX volume viewer shows.
 """
 
 import time
-from functools import partial
 from typing import List, Optional, Tuple
 
 import numpy as np
@@ -501,7 +500,8 @@ class SpotlightManager:
         self._seq += 1
         if self._threaded:
             worker = _compute_spotlight(*args)
-            worker.returned.connect(partial(self._on_worker_returned, self._seq))
+            seq = self._seq
+            worker.returned.connect(lambda result: self._on_worker_returned(seq, result))
             worker.errored.connect(self._on_worker_errored)
             worker.start()
         else:
