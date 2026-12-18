@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.17.0](https://github.com/copick/chimerax-copick/compare/chimerax-copick-v1.16.0...chimerax-copick-v1.17.0) (2026-12-18)
+
+
+### ✨ Features
+
+* support PySide6 (ChimeraX 1.13) ([#133](https://github.com/copick/chimerax-copick/issues/133)) ([9cd6826](https://github.com/copick/chimerax-copick/commit/9cd6826818164c8073245d99356c9a7f5ec960c2))
+
 ## [1.16.0](https://github.com/copick/chimerax-copick/compare/chimerax-copick-v1.15.1...chimerax-copick-v1.16.0) (2026-10-16)
 
 
