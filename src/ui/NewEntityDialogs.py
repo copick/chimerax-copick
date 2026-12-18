@@ -2,6 +2,7 @@ from typing import Iterable, Optional, Tuple
 
 from copick.models import CopickRun
 from copick_shared_ui.core.types import is_filament_object
+from Qt.QtWidgets import QDialog
 
 from .BaseEntityDialog import BaseEntityDialog, ColoredComboBox
 
@@ -47,7 +48,7 @@ class _NewEntityDialog(BaseEntityDialog):
         self._session_edit.setText(next_manual_session_id(self._existing()))
 
     def get_selection(self) -> Optional[Tuple[str, str, str]]:
-        if self.result() != self.Accepted:
+        if self.result() != QDialog.DialogCode.Accepted:
             return None
         object_name = self._object_combo.currentText()
         user_id = self.get_user_id()
