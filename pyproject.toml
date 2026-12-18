@@ -14,6 +14,8 @@ dependencies = [
     "s3fs>=2024.3.1",
     "copick[all]>=1.28.0",
     "copick-shared-ui>=0.8.1",
+    # pandas 3 needs numpy>=2; ChimeraX <= 1.12 (Python 3.11) ships numpy 1.x
+    "pandas<3; python_version < '3.14'",
 ]
 authors = [
   {name = "Utz H. Ermel", email = "utz@ermel.me"},
