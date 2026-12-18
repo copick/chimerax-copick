@@ -1,6 +1,6 @@
 from typing import Optional
 
-from Qt.QtCore import QRegularExpression, Qt
+from Qt.QtCore import QRegularExpression, Qt, Signal
 from Qt.QtGui import QRegularExpressionValidator
 from Qt.QtWidgets import (
     QHBoxLayout,
@@ -10,7 +10,6 @@ from Qt.QtWidgets import (
     QSizePolicy,
     QWidget,
 )
-from qtpy.QtCore import Signal
 
 # Shown in the index box while no particle is active.
 IDLE_TEXT = "–"

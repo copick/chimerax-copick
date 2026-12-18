@@ -1,4 +1,4 @@
-from qtpy.QtGui import QSurface, QWindow
+from Qt.QtGui import QSurface, QWindow
 
 
 class OrthoViewCanvas(QWindow):

@@ -6,14 +6,16 @@ name = "ChimeraX-copick"
 dynamic = ["version", "classifiers", "requires-python"]
 dependencies = [
     "ChimeraX-Core>=1.7",
-    "ChimeraX-ArtiaX>=0.7.0",
+    "ChimeraX-ArtiaX>=0.8.0",
     "ChimeraX-OME-Zarr>=0.5.4",
     "pydantic",
     "hatchling",
     "aiohttp>=3.13.0",
     "s3fs>=2024.3.1",
     "copick[all]>=1.28.0",
-    "copick-shared-ui>=0.8.1",
+    "copick-shared-ui>=0.9.0",
+    # pandas 3 needs numpy>=2; ChimeraX <= 1.12 (Python 3.11) ships numpy 1.x
+    "pandas<3; python_version < '3.14'",
 ]
 authors = [
   {name = "Utz H. Ermel", email = "utz@ermel.me"},
