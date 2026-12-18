@@ -7,7 +7,7 @@ dynamic = ["version", "classifiers"]
 requires-python = ">=3.14"
 dependencies = [
     "ChimeraX-Core>=1.13.dev202608172052",
-    "ChimeraX-ArtiaX>=0.7.1",
+    "ChimeraX-ArtiaX>=0.8.0",
     "ChimeraX-OME-Zarr>=1.0.0a1,<2",
     "copick[all]>=2.0.0a3,<3",
     "copick-shared-ui>=2.0.0a4,<3",
