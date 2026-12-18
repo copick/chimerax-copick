@@ -1,4 +1,19 @@
 # vim: set expandtab shiftwidth=4 softtabstop=4:
+import os
+
+# Make qtpy (used by copick-shared-ui and superqt) bind to the same Qt bindings as
+# ChimeraX's own Qt shim (PyQt6 up to ChimeraX 1.12, PySide6 from ChimeraX 1.13 on).
+try:
+    import Qt as _Qt
+
+    if _Qt.using_pyside6:
+        os.environ.setdefault("QT_API", "pyside6")
+    elif _Qt.using_pyqt6:
+        os.environ.setdefault("QT_API", "pyqt6")
+    del _Qt
+except ImportError:
+    pass
+
 from .version import __version__  # noqa
 from chimerax.core.toolshed import BundleAPI
 

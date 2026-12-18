@@ -1,9 +1,9 @@
 from typing import Any, Callable, Optional, Union
 
 from copick.models import CopickRoot
-from qtpy.QtCore import QAbstractItemModel, QModelIndex, Qt
-from qtpy.QtGui import QFont
-from qtpy.QtWidgets import QApplication, QFileIconProvider, QStyle
+from Qt.QtCore import QAbstractItemModel, QModelIndex, Qt
+from Qt.QtGui import QFont
+from Qt.QtWidgets import QApplication, QFileIconProvider, QStyle
 
 from .tree import TreeRoot, TreeRun, TreeTomogram, TreeVoxelSpacing
 

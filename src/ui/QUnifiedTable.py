@@ -5,6 +5,7 @@ from copick_shared_ui.util.validation import generate_smart_copy_name
 from copick_shared_ui.widgets.compact_delegate import SortMenu, make_compact
 from Qt.QtCore import QEvent, QModelIndex, QSortFilterProxyModel, Qt, Signal
 from Qt.QtWidgets import (
+    QDialog,
     QHBoxLayout,
     QLineEdit,
     QMessageBox,
@@ -400,7 +401,7 @@ class QUnifiedTable(QWidget):
                 object_name=object_name,
                 object_color=object_color,
             )
-            if dialog.exec_() == DuplicateDialog.Accepted:
+            if dialog.exec() == QDialog.DialogCode.Accepted:
                 new_session_id = dialog.get_session_id()
                 new_user_id = dialog.get_user_id()
                 self._emit_duplicate_with_session_id(source_index, new_session_id, new_user_id)
@@ -449,7 +450,7 @@ class QUnifiedTable(QWidget):
             preset_user_id = self._run.root.user_id if self._run.root else None
             dialog_class = NewFilamentsDialog if self.item_type == "filaments" else NewInstanceSegmentationDialog
             dialog = dialog_class(self._run, self, preset_user_id)
-            if dialog.exec_() == dialog_class.Accepted:
+            if dialog.exec() == QDialog.DialogCode.Accepted:
                 selection = dialog.get_selection()
                 if selection:
                     self.newClicked.emit(*selection)
@@ -461,7 +462,7 @@ class QUnifiedTable(QWidget):
                 preset_user_id = self._run.root.user_id
 
             dialog = NewPickDialog(self._run, self, preset_user_id)
-            if dialog.exec_() == NewPickDialog.Accepted:
+            if dialog.exec() == QDialog.DialogCode.Accepted:
                 selection = dialog.get_selection()
                 if selection:
                     object_name, user_id, session_id = selection
@@ -518,7 +519,7 @@ class QUnifiedTable(QWidget):
             msg_box.setStandardButtons(QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No)
             msg_box.setDefaultButton(QMessageBox.StandardButton.No)
 
-            if msg_box.exec_() != QMessageBox.StandardButton.Yes:
+            if msg_box.exec() != QMessageBox.StandardButton.Yes:
                 return
 
         # Emit the delete signal

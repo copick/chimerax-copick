@@ -1,6 +1,7 @@
 from typing import Optional, Tuple
 
 from copick.models import CopickRun
+from Qt.QtWidgets import QDialog
 
 from .BaseEntityDialog import BaseEntityDialog, ColoredComboBox
 
@@ -77,7 +78,7 @@ class NewPickDialog(BaseEntityDialog):
         Returns:
             Tuple of (object_name, user_id, session_id) or None if cancelled
         """
-        if self.result() == self.Accepted:
+        if self.result() == QDialog.DialogCode.Accepted:
             object_name = self.get_selected_object_name()
             user_id = self.get_user_id()
             session_id = self.get_session_id()
