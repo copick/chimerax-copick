@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.0.0-alpha.8](https://github.com/copick/chimerax-copick/compare/chimerax-copick-v2.0.0-alpha.7...chimerax-copick-v2.0.0-alpha.8) (2026-12-18)
+
+
+### 🐞 Bug Fixes
+
+* support PySide6 (ChimeraX 1.13) ([#134](https://github.com/copick/chimerax-copick/issues/134)) ([980be47](https://github.com/copick/chimerax-copick/commit/980be471db80e2b44726467d422ec9bd6be9d05a))
+
 ## [2.0.0-alpha.7](https://github.com/copick/chimerax-copick/compare/chimerax-copick-v2.0.0-alpha.6...chimerax-copick-v2.0.0-alpha.7) (2026-10-16)
 
 
